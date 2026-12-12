@@ -18,7 +18,7 @@ struct map* create_map(int width, int height){
     //除錯，防止空白的情況
     if (new_map == NULL) {
         return NULL;
-
+    }
     //存寬，高，
     new_map->width = width;
     new_map->height = height; 
