@@ -41,7 +41,7 @@ struct map* create_map(int width, int height){
 
 
 int main(){
-    scanf
+    
 
     return 0;
 }
