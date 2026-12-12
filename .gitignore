@@ -1,1 +1,33 @@
+# 編譯產物
 *.exe
+*.o
+*.obj
+*.out
+a.out
+a.exe
+build/
+
+# 除錯資訊（MSVC 或 macOS）
+*.pdb
+*.ilk
+*.dSYM/
+
+# 測資與暫存輸出（想保留的話就刪掉這兩行）
+input.txt
+output.txt
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
+
+# VS Code 個人設定
+.vscode/
+
+# Claude Code 個人設定
+.claude/settings.local.json
+
+# 機密
+.env
