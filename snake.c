@@ -52,16 +52,16 @@ void draw_map(struct map* m, int cell_size){//類似printf的概念，不過是�
             Color col = LIGHTGRAY;
             /*
             grid_space(0) = LIGHTFRAY 
-            grid_snake(1) = GREEN
-            grid_apple(2) = RED
+            grid_snake(1) = DARKGREEN
+            grid_apple(2) = MAROON
             grid_obstacle(3) = BROWN
             */
         if(m->cell[x + y*m->width] == grid_space){
             col = LIGHTGRAY;
         }else if(m->cell[x + y*m->width] == grid_snake){
-            col = GREEN;
+            col = DARKGREEN;
         }else if(m->cell[x + y*m->width] == grid_apple){
-            col = RED;
+            col = MAROON;
         }else if(m->cell[x + y*m->width] == grid_obstacle){
             col = BROWN;
         }
@@ -73,8 +73,19 @@ void draw_map(struct map* m, int cell_size){//類似printf的概念，不過是�
 
 int main(){
     int width = 0, height = 0;
+
     scanf(" %d %d", &width, &height);
+    if(width < 5 || height < 5){
+        printf("width, height should be at least 5");
+        return 0;
+    } 
     struct map* newmap = create_map(width, height);
+    if(newmap == NULL) {
+        printf("newmap == NULL");
+        return 0;
+    }
+
+
     printf("width = %d, height = %d\n", newmap->width, newmap->height);
     /*
     for(int y = 0; y < newmap->height; y++){
@@ -84,15 +95,15 @@ int main(){
         printf("\n");
     }    
     */
-    int cell_size = 32;//每一格像素多大
+    int cell_size = 32;//每一格多少像素
 
-    newmap->cell[3 + width*1] = 1;
+    newmap->cell[3 + width*1] = grid_snake;
     InitWindow(width * (cell_size + 1), height * (cell_size + 1), "Snake");
     SetTargetFPS(60);
     while(WindowShouldClose() == false){
         BeginDrawing();
         ClearBackground(BLACK);
-        draw_map(newmap, 32);
+        draw_map(newmap, cell_size);
         EndDrawing();
     }
     CloseWindow();
