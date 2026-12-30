@@ -10,6 +10,14 @@ struct map{//寬，高，設定全部格子(格子指標
     int *cell;//之後每一格應該是什麼值(0123)
 };
 
+struct point{//之後蛇每一節的座標
+    int x;
+    int y;
+};
+struct snake{
+    int len;
+    struct point *body;
+};
 
 //用malloc設定初始地圖(長，寬，記憶體需求量)
 struct map* create_map(int width, int height){
@@ -26,11 +34,11 @@ struct map* create_map(int width, int height){
 
     //設定全部格子全部所需記憶體
     new_map->cell = malloc(sizeof(int) * new_map->width * new_map->height);
-    
+  
     if (new_map->cell == NULL) {
         free(new_map);            // 第二次失敗：先把已經要到的 struct 還回去
         return NULL;              // 再回報失敗
-    }
+    }  
 
     //set all value of memory to space
     for(int i = 0; i <(new_map->width * new_map->height); i++){
@@ -38,6 +46,37 @@ struct map* create_map(int width, int height){
     }
 
     return new_map;
+}
+
+struct snake* create_snake(struct map* m){
+    struct snake* new_snake = malloc(sizeof(struct snake));
+    if (new_snake == NULL) {
+        return NULL;
+    }
+    new_snake->body = malloc(sizeof(struct point) * m->width * m->height);//蛇可以塞滿整張地圖
+      
+    if (new_snake->body == NULL) {
+        free(new_snake);            // 第二次失敗：先把已經要到的 struct 還回去
+        return NULL;              // 再回報失敗
+    }
+    new_snake->len = 3;//先預設初始蛇常為3
+    new_snake->body[0].x = (int)(m->width/2);
+    new_snake->body[0].y = (int)(m->height/2);
+    m->cell[m->width * new_snake->body[0].y + new_snake->body[0].x] = grid_snake;
+    new_snake->body[1].x = (int)(m->width/2) + 1;
+    new_snake->body[1].y = (int)(m->height/2);
+    m->cell[m->width * new_snake->body[0].y + new_snake->body[0].x + 1] = grid_snake;
+    new_snake->body[2].x = (int)(m->width/2) + 2;
+    new_snake->body[2].y = (int)(m->height/2);
+    m->cell[m->width * new_snake->body[0].y + new_snake->body[0].x + 2] = grid_snake;
+    return new_snake;
+    /*
+    xxxxx
+    xxxxx
+    x頭中尾x
+    xxxxx
+    xxxxx
+    */
 }
 
 void free_map(struct map* map1){
@@ -87,14 +126,6 @@ int main(){
 
 
     printf("width = %d, height = %d\n", newmap->width, newmap->height);
-    /*
-    for(int y = 0; y < newmap->height; y++){
-        for(int x = 0; x < newmap->width; x++){
-            printf("%d ", newmap->cell[x + y*newmap->width]);
-        }
-        printf("\n");
-    }    
-    */
     int cell_size = 32;//每一格多少像素
 
     newmap->cell[3 + width*1] = grid_snake;
