@@ -1,5 +1,6 @@
 # include <stdio.h>
 #include <stdlib.h>
+#include <raylib.h>
 
 enum{grid_space, grid_snake, grid_apple, grid_obstacle} ;//定義每一網格可能內容(0 1 2 3)
 
@@ -39,18 +40,64 @@ struct map* create_map(int width, int height){
     return new_map;
 }
 
+void free_map(struct map* map1){
+    free(map1->cell);
+    free(map1);
+}
+
+void draw_map(struct map* m, int cell_size){//類似printf的概念，不過是印象素地圖
+    //void DrawRectangle(int posX, int posY, int width, int height, Color color);
+    for(int y = 0; y < m->height; y++){
+        for(int x = 0; x < m->width; x++){
+            Color col = LIGHTGRAY;
+            /*
+            grid_space(0) = LIGHTFRAY 
+            grid_snake(1) = GREEN
+            grid_apple(2) = RED
+            grid_obstacle(3) = BROWN
+            */
+        if(m->cell[x + y*m->width] == grid_space){
+            col = LIGHTGRAY;
+        }else if(m->cell[x + y*m->width] == grid_snake){
+            col = GREEN;
+        }else if(m->cell[x + y*m->width] == grid_apple){
+            col = RED;
+        }else if(m->cell[x + y*m->width] == grid_obstacle){
+            col = BROWN;
+        }
+        DrawRectangle(x + x*cell_size, y + y*cell_size, cell_size, cell_size, col);
+    }
+    }
+}
+
 
 int main(){
-    int w = 0, h = 0;
-    scanf(" %d %d", &w, &h);
+    int width = 0, height = 0;
+    scanf(" %d %d", &width, &height);
     struct map* newmap = create_map(w,h);
-    printf("w = %d, h = %d\n", newmap->width, newmap->height);
-    for(int i = 0; i < newmap->height; i++){
-        for(int j = 0; j < newmap->width; j++){
-            printf("%d ", newmap->cell[j + i*newmap->width]);
+    printf("width = %d, height = %d\n", newmap->width, newmap->height);
+    /*
+    for(int y = 0; y < newmap->height; y++){
+        for(int x = 0; x < newmap->width; x++){
+            printf("%d ", newmap->cell[x + y*newmap->width]);
         }
         printf("\n");
+    }    
+    */
+    int cell_size = 32;//每一格像素多大
+
+    newmap->cell[]
+    InitWindow(w, h, "Snake");
+    SetTargetFPS(60);
+    while(WindowShouldClose() == false){
+        BeginDrawing();
+        ClearBackground(BLACK);
+        draw_map(newmap, 32);
+        EndDrawing();
     }
+    CloseWindow();
+
+    free_map(newmap);
 
     return 0;
 }
