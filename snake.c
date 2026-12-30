@@ -74,7 +74,7 @@ void draw_map(struct map* m, int cell_size){//類似printf的概念，不過是�
 int main(){
     int width = 0, height = 0;
     scanf(" %d %d", &width, &height);
-    struct map* newmap = create_map(w,h);
+    struct map* newmap = create_map(width, height);
     printf("width = %d, height = %d\n", newmap->width, newmap->height);
     /*
     for(int y = 0; y < newmap->height; y++){
@@ -86,8 +86,8 @@ int main(){
     */
     int cell_size = 32;//每一格像素多大
 
-    newmap->cell[]
-    InitWindow(w, h, "Snake");
+    newmap->cell[3 + width*1] = 1;
+    InitWindow(width * (cell_size + 1), height * (cell_size + 1), "Snake");
     SetTargetFPS(60);
     while(WindowShouldClose() == false){
         BeginDrawing();
