@@ -70,20 +70,33 @@ struct snake* create_snake(struct map* m){//create snake in the middle of the ma
     eg 
     xxxxx
     xxxxx
-    xx頭中尾
+    xxhmt
     xxxxx
     xxxxx
     */
 }
 
-struct snake* move_snake(struct snake* s){
+void move_snake(struct snake* s, struct map* m){//move the snake, and synchronize it with the map
+    struct snake* cps = s;
+    s->body[0].x += s->dx;
+    s->body[0].y += s->dy;
+    for(int i = 1; i < s->len; i++){
+        s->body[i].x = cps->body[i-1].x;
+        s->body[i].y = cps->body[i-1].y;
+    }
+
+    
+    
+/*
     for(int i = 0; i < s->len; i++){
         s->body[i].x += s->dx;
         s->body[i].y += s->dy;
     }
+*/    
     
-    return s;
 }
+
+
 
 void free_map(struct map* map1){
     free(map1->cell);
