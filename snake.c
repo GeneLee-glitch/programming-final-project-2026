@@ -41,7 +41,16 @@ struct map* create_map(int width, int height){
 
 
 int main(){
-    
+    int w = 0, h = 0;
+    scanf(" %d %d", &w, &h);
+    struct map* newmap = create_map(w,h);
+    printf("w = %d, h = %d\n", newmap->width, newmap->height);
+    for(int i = 0; i < newmap->height; i++){
+        for(int j = 0; j < newmap->width; j++){
+            printf("%d ", newmap->cell[j + i*newmap->width]);
+        }
+        printf("\n");
+    }
 
     return 0;
 }
