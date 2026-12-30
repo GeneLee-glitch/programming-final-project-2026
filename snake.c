@@ -16,7 +16,7 @@ struct point{//之後蛇每一節的座標
 };
 struct snake{
     int len;
-    struct point *body;
+    struct point *body;//蛇頭座標為body[0]......
 };
 
 //用malloc設定初始地圖(長，寬，記憶體需求量)
@@ -48,7 +48,7 @@ struct map* create_map(int width, int height){
     return new_map;
 }
 
-struct snake* create_snake(struct map* m){
+struct snake* create_snake(struct map* m){//在地圖創造一支新的蛇，致中，長度為三
     struct snake* new_snake = malloc(sizeof(struct snake));
     if (new_snake == NULL) {
         return NULL;
@@ -73,7 +73,7 @@ struct snake* create_snake(struct map* m){
     /*
     xxxxx
     xxxxx
-    x頭中尾x
+    xx頭中尾
     xxxxx
     xxxxx
     */
@@ -82,6 +82,11 @@ struct snake* create_snake(struct map* m){
 void free_map(struct map* map1){
     free(map1->cell);
     free(map1);
+}
+
+void free_snake(struct snake* snake1){
+    free(snake1->body);
+    free(snake1);
 }
 
 void draw_map(struct map* m, int cell_size){//類似printf的概念，不過是印象素地圖
@@ -119,16 +124,22 @@ int main(){
         return 0;
     } 
     struct map* newmap = create_map(width, height);
+
     if(newmap == NULL) {
         printf("newmap == NULL");
         return 0;
     }
 
+    struct snake* newsnake = create_snake(newmap);
+    if(newsnake == NULL){
+        printf("newsnake == NULL");
+        free(newmap);
+        return 0;
+    }
 
     printf("width = %d, height = %d\n", newmap->width, newmap->height);
     int cell_size = 32;//每一格多少像素
 
-    newmap->cell[3 + width*1] = grid_snake;
     InitWindow(width * (cell_size + 1), height * (cell_size + 1), "Snake");
     SetTargetFPS(60);
     while(WindowShouldClose() == false){
@@ -140,6 +151,7 @@ int main(){
     CloseWindow();
 
     free_map(newmap);
+    free_snake(newsnake);
 
     return 0;
 }
