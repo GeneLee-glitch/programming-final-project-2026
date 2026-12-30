@@ -16,7 +16,9 @@ struct point{//之後蛇每一節的座標
 };
 struct snake{
     int len;
-    struct point *body;//蛇頭座標為body[0]......
+    struct point *body;//蛇頭座標為body[0]..
+    int dx;//每走一步蛇的x的變化
+    int dy;//y的變化
 };
 
 //用malloc設定初始地圖(長，寬，記憶體需求量)
@@ -48,7 +50,7 @@ struct map* create_map(int width, int height){
     return new_map;
 }
 
-struct snake* create_snake(struct map* m){//在地圖創造一支新的蛇，致中，長度為三
+struct snake* create_snake(struct map* m){//在地圖創造一支新的蛇，置中，長度為三
     struct snake* new_snake = malloc(sizeof(struct snake));
     if (new_snake == NULL) {
         return NULL;
@@ -77,6 +79,15 @@ struct snake* create_snake(struct map* m){//在地圖創造一支新的蛇，致
     xxxxx
     xxxxx
     */
+}
+
+struct snake* move_snake(struct snake* s){
+    for(int i = 0; i < s->len; p++){
+        s->body[i].x += s->dx;
+        s->body[i].y += s->dy;
+    }
+    
+    return s;
 }
 
 void free_map(struct map* map1){
